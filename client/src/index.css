@@ -1,0 +1,530 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: false;
+}
+@plugin "daisyui/theme" {
+  name: "studyapp";
+  default: true;
+  color-scheme: light;
+  --color-base-100: oklch(100% 0 0);
+  --color-base-200: oklch(98.5% 0.005 264);
+  --color-base-300: oklch(96.5% 0.01 264);
+  --color-base-content: oklch(25% 0.025 264);
+  --color-primary: oklch(62% 0.22 264);
+  --color-primary-content: oklch(100% 0 0);
+  --color-secondary: oklch(60% 0.22 290);
+  --color-secondary-content: oklch(100% 0 0);
+  --color-accent: oklch(72% 0.18 195);
+  --color-accent-content: oklch(100% 0 0);
+  --color-neutral: oklch(90% 0.012 264);
+  --color-neutral-content: oklch(25% 0.025 264);
+  --color-info: oklch(65% 0.18 220);
+  --color-info-content: oklch(100% 0 0);
+  --color-success: oklch(65% 0.18 155);
+  --color-success-content: oklch(100% 0 0);
+  --color-warning: oklch(78% 0.18 70);
+  --color-warning-content: oklch(25% 0.05 70);
+  --color-error: oklch(62% 0.22 25);
+  --color-error-content: oklch(100% 0 0);
+  --radius-box: 1.25rem;
+  --radius-btn: 0.75rem;
+  --tab-border: 2px;
+  --border-btn: 1px;
+}
+
+/* ─── Global Reset ─────────────────────────────────────── */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: oklch(99% 0.005 264);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 10% 0%, oklch(62% 0.22 264 / 0.05) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 100%, oklch(60% 0.22 290 / 0.03) 0%, transparent 60%);
+  background-attachment: fixed;
+  color: oklch(25% 0.025 264);
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: oklch(62% 0.22 264 / 0.3); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: oklch(62% 0.22 264 / 0.6); }
+
+/* ─── Keyframe Animations ───────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes floatY {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33%       { transform: translateY(-12px) rotate(1deg); }
+  66%       { transform: translateY(-6px) rotate(-0.5deg); }
+}
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-20px); }
+}
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes orbPulse {
+  0%, 100% { transform: scale(1); opacity: 0.4; }
+  50%       { transform: scale(1.15); opacity: 0.7; }
+}
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to   { background-position: 200% 0; }
+}
+@keyframes timerPulse {
+  0%   { box-shadow: 0 0 0 0 oklch(62% 0.22 264 / 0.4); }
+  70%  { box-shadow: 0 0 0 20px oklch(62% 0.22 264 / 0); }
+  100% { box-shadow: 0 0 0 0 oklch(62% 0.22 264 / 0); }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes borderGlow {
+  0%, 100% { border-color: oklch(62% 0.22 264 / 0.3); box-shadow: 0 0 10px oklch(62% 0.22 264 / 0.1); }
+  50%       { border-color: oklch(72% 0.22 264 / 0.8); box-shadow: 0 0 30px oklch(62% 0.22 264 / 0.3); }
+}
+@keyframes navbarSlide {
+  from { opacity: 0; transform: translateY(-100%); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse-dot {
+  0%, 80%, 100% { transform: scale(0); opacity: 0; }
+  40%            { transform: scale(1); opacity: 1; }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ─── Animation Utility Classes ────────────────────────── */
+.page-enter     { animation: fadeUp 0.4s cubic-bezier(.22,1,.36,1) both; }
+.fade-in        { animation: fadeIn 0.6s ease both; }
+.slide-left     { animation: slideInLeft 0.6s cubic-bezier(.22,1,.36,1) both; }
+.slide-right    { animation: slideInRight 0.6s cubic-bezier(.22,1,.36,1) both; }
+.float-anim     { animation: floatY 6s ease-in-out infinite; }
+.float-slow     { animation: floatSlow 8s ease-in-out infinite; }
+.timer-pulse    { animation: timerPulse 2s infinite; }
+.spin-slow      { animation: spin-slow 20s linear infinite; }
+
+/* ─── Reveal on Scroll ──────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(.22,1,.36,1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(.22,1,.36,1);
+}
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.reveal-right {
+  opacity: 0;
+  transform: translateX(30px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(.22,1,.36,1);
+}
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ─── Glass Card ────────────────────────────────────────── */
+.glass-card {
+  background: oklch(100% 0 0 / 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 1.25rem;
+  border: 1px solid oklch(0% 0 0 / 0.06);
+  box-shadow: 0 4px 24px oklch(0% 0 0 / 0.05);
+  transition: box-shadow 0.3s, border-color 0.3s, transform 0.3s;
+}
+.glass-card:hover {
+  box-shadow: 0 8px 40px oklch(0% 0 0 / 0.1), 0 0 30px oklch(62% 0.22 264 / 0.04);
+  border-color: oklch(0% 0 0 / 0.10);
+  transform: translateY(-2px);
+}
+
+/* ─── Solid Card ────────────────────────────────────────── */
+.solid-card {
+  background: oklch(100% 0 0);
+  border-radius: 1.25rem;
+  border: 1px solid oklch(0% 0 0 / 0.06);
+  box-shadow: 0 1px 4px oklch(0% 0 0 / 0.05);
+  transition: box-shadow 0.25s, border-color 0.25s, transform 0.25s;
+}
+.solid-card:hover {
+  box-shadow: 0 4px 20px oklch(0% 0 0 / 0.1), 0 0 20px oklch(62% 0.22 264 / 0.03);
+  border-color: oklch(0% 0 0 / 0.10);
+}
+
+/* ─── Stat Card ─────────────────────────────────────────── */
+.stat-card {
+  background: oklch(100% 0 0);
+  border-radius: 1.25rem;
+  border: 1px solid oklch(0% 0 0 / 0.06);
+  box-shadow: 0 1px 4px oklch(0% 0 0 / 0.05);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: box-shadow 0.25s, transform 0.25s, border-color 0.25s;
+  cursor: default;
+}
+.stat-card:hover {
+  box-shadow: 0 6px 24px oklch(0% 0 0 / 0.1);
+  transform: translateY(-2px);
+  border-color: oklch(62% 0.22 264 / 0.2);
+}
+
+/* ─── Feature Card (Landing) ────────────────────────────── */
+.feature-card {
+  background: oklch(100% 0 0);
+  border-radius: 1.5rem;
+  border: 1px solid oklch(0% 0 0 / 0.06);
+  padding: 2rem;
+  transition: all 0.35s cubic-bezier(.22,1,.36,1);
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+.feature-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at 50% 0%, oklch(62% 0.22 264 / 0.05), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.feature-card:hover {
+  box-shadow: 0 20px 60px oklch(0% 0 0 / 0.1), 0 0 40px oklch(62% 0.22 264 / 0.05);
+  border-color: oklch(62% 0.22 264 / 0.25);
+  transform: translateY(-6px);
+}
+.feature-card:hover::before { opacity: 1; }
+
+/* ─── Horizontal Navbar ─────────────────────────────────── */
+.topnav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: 64px;
+  background: oklch(100% 0 0 / 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid oklch(0% 0 0 / 0.06);
+  display: flex;
+  align-items: center;
+  padding: 0 1.5rem;
+  gap: 1rem;
+  animation: navbarSlide 0.4s cubic-bezier(.22,1,.36,1) both;
+}
+
+.topnav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 0.6rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: oklch(25% 0.025 264 / 0.55);
+  text-decoration: none;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.topnav-link:hover {
+  color: oklch(25% 0.025 264);
+  background: oklch(0% 0 0 / 0.04);
+}
+.topnav-link.active {
+  color: oklch(62% 0.22 264);
+  background: oklch(62% 0.22 264 / 0.08);
+}
+.topnav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 2px;
+  background: oklch(62% 0.22 264);
+  border-radius: 99px;
+}
+
+/* ─── Landing Navbar ────────────────────────────────────── */
+.landing-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  padding: 0 2rem;
+  transition: background 0.3s, backdrop-filter 0.3s, border-color 0.3s;
+}
+.landing-nav.scrolled {
+  background: oklch(100% 0 0 / 0.90);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid oklch(0% 0 0 / 0.07);
+}
+
+/* ─── Icon Button ───────────────────────────────────────── */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.6rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: oklch(90% 0.012 264 / 0.4);
+  transition: background 0.15s, color 0.15s;
+}
+.icon-btn:hover {
+  background: oklch(100% 0 0 / 0.06);
+  color: oklch(90% 0.012 264);
+}
+
+/* ─── Gradient Text ─────────────────────────────────────── */
+.text-gradient {
+  background: linear-gradient(135deg, oklch(78% 0.22 264), oklch(70% 0.22 290), oklch(72% 0.18 195));
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 4s ease infinite;
+}
+
+/* ─── Gradient Button ───────────────────────────────────── */
+.btn-gradient {
+  background: linear-gradient(135deg, oklch(62% 0.22 264), oklch(60% 0.22 290));
+  background-size: 200% 200%;
+  color: white;
+  border: none;
+  font-weight: 600;
+  transition: all 0.3s;
+  animation: gradientShift 4s ease infinite;
+  box-shadow: 0 4px 20px oklch(62% 0.22 264 / 0.35);
+}
+.btn-gradient:hover {
+  box-shadow: 0 8px 30px oklch(62% 0.22 264 / 0.55);
+  transform: translateY(-2px);
+  color: white;
+}
+
+/* ─── Glow Effects ──────────────────────────────────────── */
+.glow-primary {
+  box-shadow: 0 0 30px oklch(62% 0.22 264 / 0.3);
+}
+.glow-primary-lg {
+  box-shadow: 0 0 60px oklch(62% 0.22 264 / 0.25);
+}
+.text-glow {
+  text-shadow: 0 0 30px oklch(72% 0.22 264 / 0.5);
+}
+
+/* ─── Orb Decorations ───────────────────────────────────── */
+.orb {
+  border-radius: 50%;
+  filter: blur(60px);
+  position: absolute;
+  pointer-events: none;
+  animation: orbPulse 4s ease-in-out infinite;
+}
+
+/* ─── Hero Section ──────────────────────────────────────── */
+.hero-section {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(oklch(100% 0 0 / 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(100% 0 0 / 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+}
+
+/* ─── Shimmer Skeleton ──────────────────────────────────── */
+.shimmer {
+  background: linear-gradient(90deg, oklch(95% 0.01 264) 25%, oklch(98% 0.005 264) 50%, oklch(95% 0.01 264) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ─── Auth Background ───────────────────────────────────── */
+.auth-bg {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 70% 60% at 20% 10%, oklch(62% 0.22 264 / 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 90%, oklch(60% 0.22 290 / 0.05) 0%, transparent 60%),
+    oklch(100% 0 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ─── Priority Badges ───────────────────────────────────── */
+.priority-high {
+  background: oklch(62% 0.22 25 / 0.08);
+  color: oklch(62% 0.22 25);
+  border: 1px solid oklch(62% 0.22 25 / 0.2);
+  font-size: 0.65rem; font-weight: 700;
+  padding: 0.15rem 0.55rem;
+  border-radius: 99px; display: inline-block;
+}
+.priority-medium {
+  background: oklch(78% 0.18 70 / 0.12);
+  color: oklch(65% 0.18 70);
+  border: 1px solid oklch(78% 0.18 70 / 0.3);
+  font-size: 0.65rem; font-weight: 700;
+  padding: 0.15rem 0.55rem;
+  border-radius: 99px; display: inline-block;
+}
+.priority-low {
+  background: oklch(65% 0.18 220 / 0.08);
+  color: oklch(65% 0.18 220);
+  border: 1px solid oklch(65% 0.18 220 / 0.2);
+  font-size: 0.65rem; font-weight: 700;
+  padding: 0.15rem 0.55rem;
+  border-radius: 99px; display: inline-block;
+}
+
+/* ─── Progress Ring ─────────────────────────────────────── */
+.progress-ring { transform-origin: center; transform: rotate(-90deg); }
+
+/* ─── Divider ───────────────────────────────────────────── */
+.divider { --divider-color: oklch(0% 0 0 / 0.08); }
+
+/* ─── Typing Dots (AI) ──────────────────────────────────── */
+.typing-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: oklch(62% 0.22 264);
+  display: inline-block;
+  animation: pulse-dot 1.4s infinite ease-in-out both;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.18s; }
+.typing-dot:nth-child(3) { animation-delay: 0.36s; }
+
+/* ─── Input Focus ───────────────────────────────────────── */
+.input:focus, .textarea:focus, .select:focus {
+  border-color: oklch(62% 0.22 264 / 0.6) !important;
+  outline-color: oklch(62% 0.22 264 / 0.2) !important;
+}
+
+/* ─── Badge pill ────────────────────────────────────────── */
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid oklch(62% 0.22 264 / 0.3);
+  background: oklch(62% 0.22 264 / 0.1);
+  color: oklch(75% 0.22 264);
+}
+
+/* ─── Section Heading ───────────────────────────────────── */
+.section-tag {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 99px;
+  background: oklch(62% 0.22 264 / 0.12);
+  border: 1px solid oklch(62% 0.22 264 / 0.25);
+  color: oklch(75% 0.22 264);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+/* ─── Hover underline ───────────────────────────────────── */
+.hover-underline {
+  position: relative;
+  display: inline-block;
+}
+.hover-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: oklch(62% 0.22 264);
+  border-radius: 99px;
+  transition: width 0.3s ease;
+}
+.hover-underline:hover::after { width: 100%; }
+
+/* ─── Step connector ────────────────────────────────────── */
+.step-connector {
+  position: absolute;
+  top: 28px;
+  left: calc(50% + 28px);
+  width: calc(100% - 56px);
+  height: 1px;
+  background: linear-gradient(90deg, oklch(62% 0.22 264 / 0.4), oklch(62% 0.22 264 / 0.1));
+}
+
+/* ─── Responsive helpers ────────────────────────────────── */
+.container-wide {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+.container-narrow {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
